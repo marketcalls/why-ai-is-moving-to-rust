@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource-variable/recursive/full.css";
+
+/*
+  Design tokens.
+
+  Color is information on this site: each layer of the AI stack keeps one
+  color everywhere it appears (Python, C++, Rust, CUDA). Hardware (CPU, GPU)
+  is a neutral gray. Text never wears a layer color; a swatch or bar beside
+  the text carries identity. The four layer colors were checked for
+  color-blind separation against the paper surface.
+*/
+@theme {
+  --font-sans: "Recursive Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Recursive Variable", ui-monospace, "Cascadia Code", monospace;
+  /* Tailwind's reset applies this to code and pre; it switches Recursive to mono. */
+  --font-mono--font-variation-settings: "MONO" 1, "CASL" 0;
+
+  --color-paper: #edf1f4;
+  --color-panel: #ffffff;
+  --color-wash: #e1e7ed;
+  --color-ink: #172231;
+  --color-steel: #4b5768;
+  --color-hair: #cdd5de;
+
+  --color-python: #2563b8;
+  --color-cpp: #9a3d8f;
+  --color-rust: #bb4a14;
+  /* Rust on dark surfaces (the live stats panel). */
+  --color-rust-bright: #e5763f;
+  --color-cuda: #34995a;
+  --color-hw: #7a8594;
+
+  --color-critical: #b42318;
+  --color-critical-track: #f2d6d2;
+
+  --color-term: #172231;
+  --color-term-text: #e4eaf0;
+  --color-term-dim: #93a6ba;
+  --color-term-error: #ff9e91;
+  --color-term-help: #8fd3c8;
+
+  /* Type scale after Bringhurst: 14, 16, 18, 21, 24, 36, 48, 60 */
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.55;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.12;
+  --text-h1: 3rem;
+  --text-h1--line-height: 1.04;
+  --text-display: 3.75rem;
+  --text-display--line-height: 1;
+}
+
+/* Recursive is one family with a casual axis and a monospace axis. */
+@utility font-casual {
+  font-variation-settings: "CASL" 1, "MONO" 0;
+}
+@utility font-linear {
+  font-variation-settings: "CASL" 0, "MONO" 0;
+}
+@utility font-code {
+  font-family: var(--font-mono);
+  font-variation-settings: "MONO" 1, "CASL" 0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variation-settings: "CASL" 0, "MONO" 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id],
+  article[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-rust);
+    color: #ffffff;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

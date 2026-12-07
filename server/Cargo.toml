@@ -1,0 +1,19 @@
+[package]
+name = "under-the-hood"
+version = "0.1.0"
+edition = "2024"
+description = "Axum server for the 'Under the Hood' portal: why AI providers are moving to Rust"
+publish = false
+
+[dependencies]
+axum = "0.8.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tower-http = { version = "0.7", features = ["fs", "compression-gzip"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

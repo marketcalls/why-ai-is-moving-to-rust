@@ -1,0 +1,12 @@
+# Rust
+server/target/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
